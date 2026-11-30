@@ -2,216 +2,303 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tushar ❤️ Hemleta | Our Wedding</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-* {
-  box-sizing: border-box;
-}
+  <title>Tushar ❤️ Hemleta | Our Wedding</title>
 
-body {
-  margin: 0;
-  padding: 25px 15px;
-  min-height: 100vh;
-  text-align: center;
-  font-family: Georgia, serif;
-  color: #fff8f2;
-  background: linear-gradient(135deg, #260f20, #71364d, #321526);
-}
+  <meta name="description" content="Counting down to the wedding of Tushar and Hemleta on 31 May 2028.">
 
-.card {
-  max-width: 650px;
-  margin: auto;
-  padding: 30px 20px;
-  border: 1px solid #e8bd9c;
-  border-radius: 25px;
-  background: rgba(255,255,255,0.09);
-  box-shadow: 0 10px 40px #16091480;
-}
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-h1 {
-  color: #ffd9b8;
-  font-size: 38px;
-  margin-bottom: 8px;
-}
+    body {
+      min-height: 100vh;
+      padding: 25px 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-family: Georgia, serif;
+      color: #fff8f2;
+      background: linear-gradient(
+        135deg,
+        #260f20,
+        #71364d,
+        #321526
+      );
+    }
 
-.names {
-  font-size: 27px;
-  margin: 20px 0;
-  color: #ffe5d1;
-}
+    .card {
+      width: 100%;
+      max-width: 650px;
+      margin: auto;
+      padding: 30px 20px;
+      border: 1px solid #e8bd9c;
+      border-radius: 25px;
+      background: rgba(255,255,255,0.09);
+      box-shadow: 0 10px 40px #16091480;
+    }
 
-.heart {
-  color: #ff6b91;
-}
+    .top {
+      color: #ffd6ad;
+      font-size: 13px;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+    }
 
-.photo {
-  width: 100%;
-  max-width: 520px;
-  border-radius: 20px;
-  border: 4px solid #e9c49e;
-  box-shadow: 0 8px 25px #0006;
-  object-fit: cover;
-}
+    h1 {
+      color: #ffd9b8;
+      font-size: clamp(30px, 7vw, 42px);
+      margin-bottom: 12px;
+    }
 
-.caption {
-  color: #ffe1cb;
-  font-style: italic;
-  margin: 15px 0 25px;
-}
+    .names {
+      font-size: clamp(23px, 5vw, 30px);
+      margin: 20px 0;
+      color: #ffe5d1;
+    }
 
-.date {
-  font-size: 21px;
-  letter-spacing: 4px;
-  color: #ffd6ad;
-  margin: 25px 0;
-}
+    .heart {
+      color: #ff6b91;
+    }
 
-.countdown {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 9px;
-}
+    .photo {
+      display: block;
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      margin: 20px auto;
+      border-radius: 20px;
+      border: 4px solid #e9c49e;
+      box-shadow: 0 8px 25px #0006;
+      object-fit: cover;
+    }
 
-.unit {
-  background: #ffffff18;
-  border: 1px solid #eac4a055;
-  border-radius: 13px;
-  padding: 17px 4px;
-}
+    .caption {
+      color: #ffe1cb;
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.6;
+      margin: 15px 0 25px;
+    }
 
-.number {
-  display: block;
-  font: bold 30px Arial, sans-serif;
-  color: #fff;
-}
+    .date {
+      font-size: 21px;
+      letter-spacing: 4px;
+      color: #ffd6ad;
+      margin: 25px 0;
+    }
 
-.label {
-  display: block;
-  margin-top: 8px;
-  font: 10px Arial, sans-serif;
-  letter-spacing: 1px;
-  color: #ffd9c1;
-}
+    .subtitle {
+      margin-bottom: 18px;
+      color: #ffe5d1;
+    }
 
-.message {
-  font-size: 19px;
-  line-height: 1.6;
-  margin-top: 30px;
-  color: #ffe3d2;
-}
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+    }
 
-footer {
-  margin-top: 25px;
-  font-size: 12px;
-  color: #eac5b8;
-}
+    .unit {
+      background: #ffffff18;
+      border: 1px solid #eac4a055;
+      border-radius: 13px;
+      padding: 17px 4px;
+      min-width: 0;
+    }
 
-@media(max-width: 390px) {
-  .number { font-size: 23px; }
-  .label { font-size: 8px; }
-}
-</style>
+    .number {
+      display: block;
+      font: bold clamp(21px, 5vw, 32px) Arial, sans-serif;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .label {
+      display: block;
+      margin-top: 8px;
+      font: 10px Arial, sans-serif;
+      letter-spacing: 1px;
+      color: #ffd9c1;
+    }
+
+    .message {
+      font-size: 18px;
+      line-height: 1.7;
+      margin-top: 30px;
+      color: #ffe3d2;
+    }
+
+    footer {
+      margin-top: 25px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: #eac5b8;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 390px) {
+      .card {
+        padding: 25px 12px;
+      }
+
+      .countdown {
+        gap: 5px;
+      }
+
+      .unit {
+        padding: 14px 2px;
+      }
+
+      .label {
+        font-size: 8px;
+      }
+    }
+  </style>
 </head>
 
 <body>
-<main class="card">
 
-  <p>✦ A BEAUTIFUL BEGINNING ✦</p>
+  <main class="card">
 
-  <h1>Our Wedding Day ❤️</h1>
-
-  <div class="names">
-    Tushar <span class="heart">♥</span> Hemleta
-  </div>
-
-  <img
-    src="family.jpg"
-    alt="Our beautiful family celebration"
-    class="photo"
-  >
-
-  <p class="caption">
-    Two families, one beautiful bond, one forever ❤️
-  </p>
-
-  <div class="date">31 MAY 2028</div>
-
-  <p>Counting every second until forever...</p>
-
-  <div class="countdown">
-    <div class="unit">
-      <span class="number" id="days">0</span>
-      <span class="label">DAYS</span>
+    <div class="top">
+      ✦ A BEAUTIFUL BEGINNING ✦
     </div>
 
-    <div class="unit">
-      <span class="number" id="hours">00</span>
-      <span class="label">HOURS</span>
+    <h1>Our Wedding Day ❤️</h1>
+
+    <div class="names">
+      Tushar <span class="heart">♥</span> Hemleta
     </div>
 
-    <div class="unit">
-      <span class="number" id="minutes">00</span>
-      <span class="label">MINUTES</span>
+    <!-- Family Photo -->
+    <img
+      src="https://raw.githubusercontent.com/mr-sing/wedding-countdown/main/family.jpg"
+      alt="Tushar and Hemleta's beautiful family celebration"
+      class="photo"
+    >
+
+    <p class="caption">
+      Two families, one beautiful bond,
+      one forever ❤️
+    </p>
+
+    <div class="date">
+      31 MAY 2028
     </div>
 
-    <div class="unit">
-      <span class="number" id="seconds">00</span>
-      <span class="label">SECONDS</span>
+    <p class="subtitle">
+      Counting every second until forever...
+    </p>
+
+    <!-- Live Wedding Countdown -->
+    <div class="countdown">
+
+      <div class="unit">
+        <span class="number" id="days">0</span>
+        <span class="label">DAYS</span>
+      </div>
+
+      <div class="unit">
+        <span class="number" id="hours">00</span>
+        <span class="label">HOURS</span>
+      </div>
+
+      <div class="unit">
+        <span class="number" id="minutes">00</span>
+        <span class="label">MINUTES</span>
+      </div>
+
+      <div class="unit">
+        <span class="number" id="seconds">00</span>
+        <span class="label">SECONDS</span>
+      </div>
+
     </div>
-  </div>
 
-  <div class="message" id="message">
-    Our story began with a beautiful bond.
-    Now we're counting down to a lifetime of love. 🥹❤️
-    <br><br>
-    Forever starts with us!
-  </div>
+    <div class="message" id="message">
+      Our story began with a beautiful bond.
 
-  <footer>
-    MADE WITH LOVE ❤️ TUSHAR & HEMLETA
-  </footer>
+      Now we're counting down to a lifetime
+      of love, happiness and togetherness. 🥹❤️
 
-</main>
+      <br><br>
 
-<script>
-const weddingDate =
-  new Date("2028-05-31T00:00:00+05:30").getTime();
+      Forever starts with us!
+    </div>
 
-function updateCountdown() {
-  const now = Date.now();
-  const distance = weddingDate - now;
+    <footer>
+      MADE WITH LOVE ❤️
+      <br>
+      TUSHAR & HEMLETA
+    </footer>
 
-  if (distance <= 0) {
-    document.getElementById("days").textContent = "0";
-    document.getElementById("hours").textContent = "00";
-    document.getElementById("minutes").textContent = "00";
-    document.getElementById("seconds").textContent = "00";
-    document.getElementById("message").textContent =
-      "Today is our special day! ❤️";
-    return;
-  }
+  </main>
 
-  const total = Math.floor(distance / 1000);
+  <script>
+    // Wedding date: 31 May 2028, midnight India time
+    const weddingDate = new Date(
+      "2028-05-31T00:00:00+05:30"
+    ).getTime();
 
-  document.getElementById("days").textContent =
-    Math.floor(total / 86400);
+    function updateCountdown() {
 
-  document.getElementById("hours").textContent =
-    String(Math.floor((total % 86400) / 3600)).padStart(2, "0");
+      const now = Date.now();
+      const distance = weddingDate - now;
 
-  document.getElementById("minutes").textContent =
-    String(Math.floor((total % 3600) / 60)).padStart(2, "0");
+      if (distance <= 0) {
 
-  document.getElementById("seconds").textContent =
-    String(total % 60).padStart(2, "0");
-}
+        document.getElementById("days").textContent = "0";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
 
-updateCountdown();
-setInterval(updateCountdown, 1000);
-</script>
+        document.getElementById("message").textContent =
+          "Today is our special day! ❤️";
+
+        return;
+      }
+
+      const totalSeconds = Math.floor(distance / 1000);
+
+      const days = Math.floor(totalSeconds / 86400);
+
+      const hours = Math.floor(
+        (totalSeconds % 86400) / 3600
+      );
+
+      const minutes = Math.floor(
+        (totalSeconds % 3600) / 60
+      );
+
+      const seconds = totalSeconds % 60;
+
+      document.getElementById("days").textContent =
+        days.toLocaleString("en-IN");
+
+      document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+      document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+      document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+    }
+
+    // Start countdown immediately
+    updateCountdown();
+
+    // Refresh every second
+    setInterval(updateCountdown, 1000);
+
+  </script>
 
 </body>
 </html>
