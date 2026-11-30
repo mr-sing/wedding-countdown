@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tushar ❤️ Hemleta | Our Wedding</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px 15px;
+  min-height: 100vh;
+  text-align: center;
+  font-family: Georgia, serif;
+  color: #fff8f2;
+  background: linear-gradient(135deg, #260f20, #71364d, #321526);
+}
+
+.card {
+  max-width: 650px;
+  margin: auto;
+  padding: 30px 20px;
+  border: 1px solid #e8bd9c;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.09);
+  box-shadow: 0 10px 40px #16091480;
+}
+
+h1 {
+  color: #ffd9b8;
+  font-size: 38px;
+  margin-bottom: 8px;
+}
+
+.names {
+  font-size: 27px;
+  margin: 20px 0;
+  color: #ffe5d1;
+}
+
+.heart {
+  color: #ff6b91;
+}
+
+.photo {
+  width: 100%;
+  max-width: 520px;
+  border-radius: 20px;
+  border: 4px solid #e9c49e;
+  box-shadow: 0 8px 25px #0006;
+  object-fit: cover;
+}
+
+.caption {
+  color: #ffe1cb;
+  font-style: italic;
+  margin: 15px 0 25px;
+}
+
+.date {
+  font-size: 21px;
+  letter-spacing: 4px;
+  color: #ffd6ad;
+  margin: 25px 0;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+
+.unit {
+  background: #ffffff18;
+  border: 1px solid #eac4a055;
+  border-radius: 13px;
+  padding: 17px 4px;
+}
+
+.number {
+  display: block;
+  font: bold 30px Arial, sans-serif;
+  color: #fff;
+}
+
+.label {
+  display: block;
+  margin-top: 8px;
+  font: 10px Arial, sans-serif;
+  letter-spacing: 1px;
+  color: #ffd9c1;
+}
+
+.message {
+  font-size: 19px;
+  line-height: 1.6;
+  margin-top: 30px;
+  color: #ffe3d2;
+}
+
+footer {
+  margin-top: 25px;
+  font-size: 12px;
+  color: #eac5b8;
+}
+
+@media(max-width: 390px) {
+  .number { font-size: 23px; }
+  .label { font-size: 8px; }
+}
+</style>
+</head>
+
+<body>
+<main class="card">
+
+  <p>✦ A BEAUTIFUL BEGINNING ✦</p>
+
+  <h1>Our Wedding Day ❤️</h1>
+
+  <div class="names">
+    Tushar <span class="heart">♥</span> Hemleta
+  </div>
+
+  <img
+    src="family.jpg"
+    alt="Our beautiful family celebration"
+    class="photo"
+  >
+
+  <p class="caption">
+    Two families, one beautiful bond, one forever ❤️
+  </p>
+
+  <div class="date">31 MAY 2028</div>
+
+  <p>Counting every second until forever...</p>
+
+  <div class="countdown">
+    <div class="unit">
+      <span class="number" id="days">0</span>
+      <span class="label">DAYS</span>
+    </div>
+
+    <div class="unit">
+      <span class="number" id="hours">00</span>
+      <span class="label">HOURS</span>
+    </div>
+
+    <div class="unit">
+      <span class="number" id="minutes">00</span>
+      <span class="label">MINUTES</span>
+    </div>
+
+    <div class="unit">
+      <span class="number" id="seconds">00</span>
+      <span class="label">SECONDS</span>
+    </div>
+  </div>
+
+  <div class="message" id="message">
+    Our story began with a beautiful bond.
+    Now we're counting down to a lifetime of love. 🥹❤️
+    <br><br>
+    Forever starts with us!
+  </div>
+
+  <footer>
+    MADE WITH LOVE ❤️ TUSHAR & HEMLETA
+  </footer>
+
+</main>
+
+<script>
+const weddingDate =
+  new Date("2028-05-31T00:00:00+05:30").getTime();
+
+function updateCountdown() {
+  const now = Date.now();
+  const distance = weddingDate - now;
+
+  if (distance <= 0) {
+    document.getElementById("days").textContent = "0";
+    document.getElementById("hours").textContent = "00";
+    document.getElementById("minutes").textContent = "00";
+    document.getElementById("seconds").textContent = "00";
+    document.getElementById("message").textContent =
+      "Today is our special day! ❤️";
+    return;
+  }
+
+  const total = Math.floor(distance / 1000);
+
+  document.getElementById("days").textContent =
+    Math.floor(total / 86400);
+
+  document.getElementById("hours").textContent =
+    String(Math.floor((total % 86400) / 3600)).padStart(2, "0");
+
+  document.getElementById("minutes").textContent =
+    String(Math.floor((total % 3600) / 60)).padStart(2, "0");
+
+  document.getElementById("seconds").textContent =
+    String(total % 60).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
